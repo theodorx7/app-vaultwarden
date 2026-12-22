@@ -1,8 +1,12 @@
-ARG BUILD_FROM=ghcr.io/hassio-addons/debian-base:9.5.2
+# https://github.com/hassio-addons/app-debian-base/pkgs/container/debian-base
+ARG BUILD_FROM=ghcr.io/hassio-addons/debian-base:9.6.0
+
 ###############################################################################
 # Get prebuilt containers from Vaultwarden
 ###############################################################################
-FROM "vaultwarden/server:1.37.5" AS vaultwarden
+
+# https://github.com/dani-garcia/vaultwarden/releases
+FROM "vaultwarden/server:1.38.0" AS vaultwarden
 
 ###############################################################################
 # Build the actual app.
@@ -19,13 +23,18 @@ COPY --from=vaultwarden /web-vault /opt/web-vault
 
 # add Nginx
 # hadolint ignore=DL3009
+
+# https://packages.debian.org/trixie/libmariadb-dev-compat
+# https://packages.debian.org/trixie/libpq5
+# https://packages.debian.org/trixie/nginx
+# https://packages.debian.org/trixie/sqlite3
 RUN \
     apt-get update \
     \
     && apt-get install -y --no-install-recommends \
         libmariadb-dev-compat=1:11.8.9+ds-0+deb13u1 \
         libpq5=17.12-0+deb13u1 \
-        nginx=1.26.3-3+deb13u10 \
+        nginx=1.26.3-3+deb13u12 \
         sqlite3=3.46.1-7+deb13u2 \
     && apt-get clean \
     && rm -f -r \

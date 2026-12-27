@@ -1,6 +1,12 @@
+**Unfortunately, upstream is not updated regularly, so I created this fork to get updates as quickly as possible, since the app is critically important and delays in updating it are highly undesirable.  
+This fork differs from upstream only in its infrastructure.**
+
+[![Add repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](
+https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https://github.com/theodorx7/app-vaultwarden/
+)
+
 # Home Assistant Community App: Vaultwarden
 
-[![GitHub Release][releases-shield]][releases]
 ![Project Stage][project-stage-shield]
 [![License][license-shield]](LICENSE.md)
 

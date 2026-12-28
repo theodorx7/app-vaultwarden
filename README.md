@@ -1,5 +1,5 @@
-**Unfortunately, upstream is not updated regularly, so I created this fork to get updates as quickly as possible, since the app is critically important and delays in updating it are highly undesirable.  
-This fork differs from upstream only in its infrastructure.**
+**Unfortunately, upstream is not updated regularly, so I created this fork to get updates as quickly as possible, since the app is critically important and delays in updating it are highly undesirable.**  
+**This fork differs from upstream only in its infrastructure.**
 
 [![Add repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](
 https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https://github.com/theodorx7/app-vaultwarden/
@@ -7,32 +7,17 @@ https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repositor
 
 # Home Assistant Community App: Vaultwarden
 
-![Project Stage][project-stage-shield]
-[![License][license-shield]](LICENSE.md)
-
-[![Github Actions][github-actions-shield]][github-actions]
-![Project Maintenance][maintenance-shield]
-[![GitHub Activity][commits-shield]][commits]
-
-[![Sponsor Frenck via GitHub Sponsors][github-sponsors-shield]][github-sponsors]
-
-[![Support Frenck on Patreon][patreon-shield]][patreon]
-
-Open source password management solution.
-
-## About
-
-Vaultwarden is a server implementation of the Bitwarden Client API, written in Rust and compatible with official Bitwarden clients.
+Vaultwarden is a lightweight, open-source server implementation of the
+Bitwarden Client API, written in Rust and compatible with official
+Bitwarden clients.
 
 Bitwarden is an open-source password manager that can store sensitive
-information such as website credentials in an encrypted vault.
+information such as website credentials in an encrypted vault. The
+Bitwarden platform offers a variety of client applications including a
+web interface, desktop applications, browser extensions and mobile apps.
 
-The Bitwarden platform offers a variety of client applications including
-a web interface, desktop applications, browser extensions and mobile apps.
-
-This app is based upon the lightweight and opensource
-[Vaultwarden][vaultwarden] implementation, allowing you to self-host
-this amazing password manager.
+This app is based on the open-source [Vaultwarden][vaultwarden]
+implementation, allowing you to self-host this password manager.
 
 Password theft is a serious problem. The websites and apps that you use are
 under attack every day. Security breaches occur and your passwords are stolen.
@@ -58,16 +43,6 @@ You have several options to get them answered:
 
 You could also [open an issue here][issue] GitHub.
 
-## Contributing
-
-This is an active open-source project. We are always open to people who want to
-use the code or contribute to it.
-
-We have set up a separate document containing our
-[contribution guidelines](.github/CONTRIBUTING.md).
-
-Thank you for being involved! :heart_eyes:
-
 ## Authors & contributors
 
 The original setup of this repository is by [Franck Nijhof][frenck].
@@ -75,12 +50,9 @@ The original setup of this repository is by [Franck Nijhof][frenck].
 For a full list of all authors and contributors,
 check [the contributor's page][contributors].
 
-## We have got some Home Assistant apps for you
+## Source code
 
-Want some more functionality to your Home Assistant instance?
-
-We have created multiple apps for Home Assistant. For a full list, check out
-our [GitHub Repository][repository].
+The source code of this app is available in [this GitHub repository][repository].
 
 ## License
 
@@ -106,26 +78,13 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[commits-shield]: https://img.shields.io/github/commit-activity/y/hassio-addons/app-vaultwarden.svg
-[commits]: https://github.com/hassio-addons/app-vaultwarden/commits/main
-[contributors]: https://github.com/hassio-addons/app-vaultwarden/graphs/contributors
+[contributors]: https://github.com/theodorx7/app-vaultwarden/graphs/contributors
 [discord-ha]: https://discord.gg/c5DvZ4e
 [discord]: https://discord.me/hassioaddons
-[docs]: https://github.com/hassio-addons/app-vaultwarden/blob/main/vaultwarden/DOCS.md
+[docs]: https://github.com/theodorx7/app-vaultwarden/blob/main/vaultwarden/DOCS.md
 [forum]: https://community.home-assistant.io/t/home-assistant-community-add-on-bitwarden-rs/115573?u=frenck
 [frenck]: https://github.com/frenck
-[github-actions-shield]: https://github.com/hassio-addons/app-vaultwarden/workflows/CI/badge.svg
-[github-actions]: https://github.com/hassio-addons/app-vaultwarden/actions
-[github-sponsors-shield]: https://frenck.dev/wp-content/uploads/2019/12/github_sponsor.png
-[github-sponsors]: https://github.com/sponsors/frenck
-[issue]: https://github.com/hassio-addons/app-vaultwarden/issues
-[license-shield]: https://img.shields.io/github/license/hassio-addons/app-vaultwarden.svg
-[maintenance-shield]: https://img.shields.io/maintenance/yes/2026.svg
-[patreon-shield]: https://frenck.dev/wp-content/uploads/2019/12/patreon.png
-[patreon]: https://www.patreon.com/frenck
-[project-stage-shield]: https://img.shields.io/badge/project%20stage-experimental-yellow.svg
+[issue]: https://github.com/theodorx7/app-vaultwarden/issues
 [reddit]: https://reddit.com/r/homeassistant
-[releases-shield]: https://img.shields.io/github/release/hassio-addons/app-vaultwarden.svg
-[releases]: https://github.com/hassio-addons/app-vaultwarden/releases
-[repository]: https://github.com/hassio-addons/repository
+[repository]: https://github.com/theodorx7/app-vaultwarden
 [vaultwarden]: https://github.com/dani-garcia/vaultwarden

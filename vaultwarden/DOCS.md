@@ -1,14 +1,16 @@
 # Home Assistant Community App: Vaultwarden
 
+Vaultwarden is a lightweight, open-source server implementation of the
+Bitwarden Client API, written in Rust and compatible with official
+Bitwarden clients.
+
 Bitwarden is an open-source password manager that can store sensitive
-information such as website credentials in an encrypted vault.
+information such as website credentials in an encrypted vault. The
+Bitwarden platform offers a variety of client applications including a
+web interface, desktop applications, browser extensions and mobile apps.
 
-The Bitwarden platform offers a variety of client applications including
-a web interface, desktop applications, browser extensions and mobile apps.
-
-This app is based upon the lightweight and opensource
-[Vaultwarden][vaultwarden] implementation, allowing you to self-host
-this amazing password manager.
+This app is based on the open-source [Vaultwarden][vaultwarden]
+implementation, allowing you to self-host this password manager.
 
 Password theft is a serious problem. The websites and apps that you use are
 under attack every day. Security breaches occur and your passwords are stolen.
@@ -20,24 +22,30 @@ email, bank, and other important accounts. USE A PASSWORD MANAGER!
 The installation of this app is pretty straightforward and not different in
 comparison to installing any other Home Assistant app.
 
-1. Click the Home Assistant My button below to open the app on your Home
-   Assistant instance.
+1. Click the "Add repository to Home Assistant" button below to add this
+   repository to your Home Assistant instance.
 
-   [![Open this app in your Home Assistant instance.][addon-badge]][addon]
+   [![Add repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https://github.com/theodorx7/app-vaultwarden/)
 
-1. Click the "Install" button to install the app.
+1. Find the "Vaultwarden" app in the app store and click the "Install" button
+   to install it.
 1. Start the "Vaultwarden" app.
 1. Check the logs of the "Vaultwarden" app to see if everything
-   went well and to get the admin token/password.
+   went well. While `/data/config.json` does not exist yet, the app
+   generates a new temporary admin token on every start and prints it
+   to the log.
 1. Click the "OPEN WEB UI" button to open Vaultwarden.
-1. Add `/admin` to the URL to access the admin panel, e.g.,
-   `http://hassio.local:7277/admin`. Log in using the admin token you got
-   in step 4.
-1. The admin/token in the logs is only shown until it is saved or changed.
-   Hit save in the admin panel to use the randomly generated password or
-   change it to one of your choosing.
-1. Be sure to store your admin token somewhere safe. **The app will never
-   show it again!**
+1. Append `/admin` to the URL to open the admin panel, e.g.
+   `https://homeassistant.local:7277/admin` (use `http://` if SSL is
+   disabled, and replace the host with your Home Assistant address).
+   Log in using the admin token you got in step 4.
+1. In the admin panel, change any setting and click "Save". The prefilled
+   "Admin token/Argon2 PHC" field contains the generated token; you can keep
+   it or replace it with your own token or an Argon2 PHC hash. Saving creates
+   `/data/config.json`, after which the app stops generating and printing a
+   new token on each start.
+1. Store your admin token somewhere safe — once `/data/config.json` exists,
+   the logs will not show it again.
 
 ## Configuration
 
@@ -47,10 +55,10 @@ Example app configuration:
 
 ```yaml
 log_level: info
-ssl: false
+ssl: true
 certfile: fullchain.pem
 keyfile: privkey.pem
-request_size_limit: 10485760
+request_size_limit: 20971520
 ```
 
 **Note**: _This is just an example, don't copy and paste it! Create your own!_
@@ -64,6 +72,7 @@ dealing with an unknown issue. Possible values are:
 - `trace`: Show every detail, like all called internal functions.
 - `debug`: Shows detailed debug information.
 - `info`: Normal (usually) interesting events.
+- `notice`: Same as `info` (mapped to `info`).
 - `warning`: Exceptional occurrences that are not errors.
 - `error`: Runtime errors that do not require immediate action.
 - `fatal`: Something went terribly wrong. App becomes unusable.
@@ -75,32 +84,35 @@ you are troubleshooting.
 
 ### Option: `ssl`
 
-Enables/Disables SSL (HTTPS). Set it `true` to enable it, `false` otherwise.
+Enables/Disables SSL (HTTPS) on the direct access port 7277. Set it `true`
+to enable it, `false` otherwise. Enabled by default.
 
-**Note**: _The SSL settings only apply to direct access and has no effect
-on the Ingress service._
+**Note**: _The SSL settings apply to direct access only; Ingress is not
+supported by this app._
 
 ### Option: `certfile`
 
 The certificate file to use for SSL.
 
-**Note**: _The file MUST be stored in `/ssl/`, which is the default_
+**Note**: _The file name is relative to the `/ssl/` directory and the file
+MUST be stored there._
 
 ### Option: `keyfile`
 
 The private key file to use for SSL.
 
-**Note**: _The file MUST be stored in `/ssl/`, which is the default_
+**Note**: _The file name is relative to the `/ssl/` directory and the file
+MUST be stored there._
 
 ### Option: `request_size_limit`
 
-By default the API calls are limited to 10MB. This should be sufficient for
-most cases, however if you want to support large imports, this might be
+By default, JSON API requests are limited to 20 MB. This should be sufficient
+for most cases, however if you want to support large imports, this might be
 limiting you. On the other hand you might want to limit the request size to
 something smaller than that to prevent API abuse and possible DOS attack,
 especially if running with limited resources.
 
-To set the limit, you can use this setting: 10MB would be `10485760`.
+To set the limit, you can use this setting: 20 MB would be `20971520`.
 
 ## Known issues and limitations
 
@@ -113,16 +125,9 @@ To set the limit, you can use this setting: 10MB would be `10485760`.
 
 ## Changelog & Releases
 
-This repository keeps a change log using [GitHub's releases][releases]
-functionality.
-
-Releases are based on [Semantic Versioning][semver], and use the format
-of `MAJOR.MINOR.PATCH`. In a nutshell, the version will be incremented
-based on the following:
-
-- `MAJOR`: Incompatible or major changes.
-- `MINOR`: Backwards-compatible new features and enhancements.
-- `PATCH`: Backwards-compatible bugfixes and package updates.
+This repository keeps a change log in [CHANGELOG.md](CHANGELOG.md) and
+publishes releases on [GitHub][releases]. The app version matches the
+upstream Vaultwarden release it packages.
 
 ## Support
 
@@ -170,15 +175,12 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[addon-badge]: https://my.home-assistant.io/badges/supervisor_addon.svg
-[addon]: https://my.home-assistant.io/redirect/supervisor_addon/?addon=a0d7b954_bitwarden&repository_url=https%3A%2F%2Fgithub.com%2Fhassio-addons%2Frepository
-[contributors]: https://github.com/hassio-addons/app-vaultwarden/graphs/contributors
+[contributors]: https://github.com/theodorx7/app-vaultwarden/graphs/contributors
 [discord-ha]: https://discord.gg/c5DvZ4e
 [discord]: https://discord.me/hassioaddons
 [forum]: https://community.home-assistant.io/t/home-assistant-community-add-on-bitwarden-rs/115573?u=frenck
 [frenck]: https://github.com/frenck
-[issue]: https://github.com/hassio-addons/app-vaultwarden/issues
+[issue]: https://github.com/theodorx7/app-vaultwarden/issues
 [reddit]: https://reddit.com/r/homeassistant
-[releases]: https://github.com/hassio-addons/app-vaultwarden/releases
-[semver]: https://semver.org/spec/v2.0.0.html
+[releases]: https://github.com/theodorx7/app-vaultwarden/releases
 [vaultwarden]: https://github.com/dani-garcia/vaultwarden

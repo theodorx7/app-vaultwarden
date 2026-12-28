@@ -47,10 +47,12 @@
       "automerge": true
     },
     {
-      "groupName": "App base image",
       "matchDatasources": ["docker"],
-      "matchUpdateTypes": ["minor", "patch"],
       "matchDepNames": ["ghcr.io/hassio-addons/debian-base"],
+      "automerge": true
+    },
+    {
+      "matchManagers": ["github-actions"],
       "automerge": true
     },
     {

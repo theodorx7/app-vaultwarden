@@ -5,7 +5,7 @@ on:
     branches:
       - main
     paths:
-      - "vaultwarden/**"
+      - "vaultwarden/config.yaml"
   workflow_dispatch:
 
 concurrency:

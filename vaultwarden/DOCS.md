@@ -1,16 +1,16 @@
 # Home Assistant Community App: Vaultwarden
 
-Vaultwarden is a lightweight, open-source server implementation of the
-Bitwarden Client API, written in Rust and compatible with official
-Bitwarden clients.
+Vaultwarden is a server implementation of the Bitwarden Client API,
+written in Rust and compatible with official Bitwarden clients.
 
 Bitwarden is an open-source password manager that can store sensitive
-information such as website credentials in an encrypted vault. The
-Bitwarden platform offers a variety of client applications including a
-web interface, desktop applications, browser extensions and mobile apps.
+information such as website credentials in an encrypted vault.  
+The Bitwarden platform offers a variety of client applications including
+a web interface, desktop applications, browser extensions and mobile apps.
 
-This app is based on the open-source [Vaultwarden][vaultwarden]
-implementation, allowing you to self-host this password manager.
+This app is based upon the lightweight and opensource
+[Vaultwarden][vaultwarden] implementation, allowing you to self-host
+this amazing password manager.
 
 Password theft is a serious problem. The websites and apps that you use are
 under attack every day. Security breaches occur and your passwords are stolen.
@@ -19,33 +19,36 @@ email, bank, and other important accounts. USE A PASSWORD MANAGER!
 
 ## Installation
 
-The installation of this app is pretty straightforward and not different in
-comparison to installing any other Home Assistant app.
+1. Add this repository to the Home Assistant app store:  
 
-1. Click the "Add repository to Home Assistant" button below to add this
-   repository to your Home Assistant instance.
+   **Click the Button**  
 
-   [![Add repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https://github.com/theodorx7/app-vaultwarden/)
+   [![Add repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](
+https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https://github.com/theodorx7/app-vaultwarden/)
 
-1. Find the "Vaultwarden" app in the app store and click the "Install" button
-   to install it.
+   **Or Follow the Manual Steps**  
+   - Navigate in your Home Assistant frontend to <kbd>Settings</kbd> → <kbd>Apps</kbd> → <kbd>Install app</kbd> (bottom right).
+   - Click the 3-dots menu at upper right <kbd>⋮</kbd> → <kbd>Repositories</kbd> and add this repository's URL:  
+       [https://github.com/theodorx7/app-vaultwarden/](https://github.com/theodorx7/app-vaultwarden/)
+1. Find the "Vaultwarden" app in the "Vaultwarden Fork" repository section
+   and click "Install".
 1. Start the "Vaultwarden" app.
-1. Check the logs of the "Vaultwarden" app to see if everything
-   went well. While `/data/config.json` does not exist yet, the app
-   generates a new temporary admin token on every start and prints it
-   to the log.
-1. Click the "OPEN WEB UI" button to open Vaultwarden.
+1. Check the logs of the "Vaultwarden" app to see if everything went well
+   and to get the admin token/password.
+1. Click the **Open Web UI** button to open Vaultwarden.
 1. Append `/admin` to the URL to open the admin panel, e.g.
-   `https://homeassistant.local:7277/admin` (use `http://` if SSL is
-   disabled, and replace the host with your Home Assistant address).
-   Log in using the admin token you got in step 4.
-1. In the admin panel, change any setting and click "Save". The prefilled
-   "Admin token/Argon2 PHC" field contains the generated token; you can keep
-   it or replace it with your own token or an Argon2 PHC hash. Saving creates
-   `/data/config.json`, after which the app stops generating and printing a
-   new token on each start.
-1. Store your admin token somewhere safe — once `/data/config.json` exists,
-   the logs will not show it again.
+   `https://homeassistant.local:7277/admin`.
+   Log in using the admin token you got from the logs.
+   If HTTPS is not configured, use `http://` and your
+   Home Assistant IP address. However, for security reasons,
+   it is recommended to configure an SSL certificate and use HTTPS.
+1. In the admin panel:
+   - Open the `General settings` section  
+   - Locate the `Admin token/Argon2 PHC` field
+   - Keep the current token or enter an [Argon2 PHC hash](https://github.com/dani-garcia/vaultwarden/wiki/Enabling-admin-page#secure-the-admin_token)
+   - Click **Save**
+1. Store your admin token/password in a safe place.  
+   After the first configuration save, the token will no longer be printed in the logs!
 
 ## Configuration
 
@@ -109,7 +112,7 @@ MUST be stored there._
 By default, JSON API requests are limited to 20 MB. This should be sufficient
 for most cases, however if you want to support large imports, this might be
 limiting you. On the other hand you might want to limit the request size to
-something smaller than that to prevent API abuse and possible DOS attack,
+something smaller than that to prevent API abuse and possible DoS attack,
 especially if running with limited resources.
 
 To set the limit, you can use this setting: 20 MB would be `20971520`.
@@ -122,12 +125,6 @@ To set the limit, you can use this setting: 20 MB would be `20971520`.
   insecure contexts. In this case, you might get an error like
   `Cannot read property 'importKey'`. To solve this problem, you need to enable
   SSL and access the web interface using HTTPS.
-
-## Changelog & Releases
-
-This repository keeps a change log in [CHANGELOG.md](CHANGELOG.md) and
-publishes releases on [GitHub][releases]. The app version matches the
-upstream Vaultwarden release it packages.
 
 ## Support
 
@@ -142,7 +139,7 @@ You have several options to get them answered:
 - The Home Assistant [Community Forum][forum].
 - Join the [Reddit subreddit][reddit] in [/r/homeassistant][reddit]
 
-You could also [open an issue here][issue] GitHub.
+You could also [open an issue here][issue] on GitHub.
 
 ## Authors & contributors
 
@@ -182,5 +179,4 @@ SOFTWARE.
 [frenck]: https://github.com/frenck
 [issue]: https://github.com/theodorx7/app-vaultwarden/issues
 [reddit]: https://reddit.com/r/homeassistant
-[releases]: https://github.com/theodorx7/app-vaultwarden/releases
 [vaultwarden]: https://github.com/dani-garcia/vaultwarden

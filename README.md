@@ -1,23 +1,25 @@
-**Unfortunately, upstream is not updated regularly, so I created this fork to get updates as quickly as possible, since the app is critically important and delays in updating it are highly undesirable.**  
-**This fork differs from upstream only in its infrastructure.**
+> [!NOTE]
+> Unfortunately, upstream is not updated regularly, so I created
+this fork to get updates as quickly as possible, since the app is
+critically important and delays in updating it are highly undesirable.
+This fork differs from upstream only in its infrastructure.
 
 [![Add repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](
-https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https://github.com/theodorx7/app-vaultwarden/
-)
+https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https://github.com/theodorx7/app-vaultwarden/)
 
 # Home Assistant Community App: Vaultwarden
 
-Vaultwarden is a lightweight, open-source server implementation of the
-Bitwarden Client API, written in Rust and compatible with official
-Bitwarden clients.
+Vaultwarden is a server implementation of the Bitwarden Client API,
+written in Rust and compatible with official Bitwarden clients.
 
 Bitwarden is an open-source password manager that can store sensitive
-information such as website credentials in an encrypted vault. The
-Bitwarden platform offers a variety of client applications including a
-web interface, desktop applications, browser extensions and mobile apps.
+information such as website credentials in an encrypted vault.  
+The Bitwarden platform offers a variety of client applications including
+a web interface, desktop applications, browser extensions and mobile apps.
 
-This app is based on the open-source [Vaultwarden][vaultwarden]
-implementation, allowing you to self-host this password manager.
+This app is based upon the lightweight and opensource
+[Vaultwarden][vaultwarden] implementation, allowing you to self-host
+this amazing password manager.
 
 Password theft is a serious problem. The websites and apps that you use are
 under attack every day. Security breaches occur and your passwords are stolen.
@@ -30,8 +32,7 @@ email, bank, and other important accounts. USE A PASSWORD MANAGER!
 
 ## Support
 
-Got questions?
-
+Got questions?  
 You have several options to get them answered:
 
 - The [Home Assistant Community Apps Discord chat server][discord] for app
@@ -41,18 +42,12 @@ You have several options to get them answered:
 - The Home Assistant [Community Forum][forum].
 - Join the [Reddit subreddit][reddit] in [/r/homeassistant][reddit]
 
-You could also [open an issue here][issue] GitHub.
+You could also [open an issue here][issue] on GitHub.
 
 ## Authors & contributors
 
-The original setup of this repository is by [Franck Nijhof][frenck].
-
-For a full list of all authors and contributors,
-check [the contributor's page][contributors].
-
-## Source code
-
-The source code of this app is available in [this GitHub repository][repository].
+The original setup of this repository is by [Franck Nijhof][frenck].  
+For a full list of all authors and contributors, check [the contributor's page][contributors].
 
 ## License
 
@@ -86,5 +81,4 @@ SOFTWARE.
 [frenck]: https://github.com/frenck
 [issue]: https://github.com/theodorx7/app-vaultwarden/issues
 [reddit]: https://reddit.com/r/homeassistant
-[repository]: https://github.com/theodorx7/app-vaultwarden
 [vaultwarden]: https://github.com/dani-garcia/vaultwarden

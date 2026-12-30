@@ -25,4 +25,4 @@ configuration:
       Vaultwarden. This might be needed to support larger imports.
       The default is 20971520, which is 20MB.
 network:
-  7277/tcp: Web interface
+  7277/tcp: Vaultwarden Web interface

@@ -100,6 +100,9 @@ The certificate file to use for SSL.
 **Note**: _The file name is relative to the `/ssl/` directory and the file
 MUST be stored there._
 
+A renewed certificate, like the ones from Let's Encrypt, is used within an hour.
+There is no need to restart the app for that.
+
 ### Option: `keyfile`
 
 The private key file to use for SSL.

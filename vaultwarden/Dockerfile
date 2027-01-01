@@ -1,5 +1,5 @@
 # https://github.com/hassio-addons/app-debian-base/pkgs/container/debian-base
-ARG BUILD_FROM=ghcr.io/hassio-addons/debian-base:9.6.0
+ARG BUILD_FROM=ghcr.io/hassio-addons/debian-base:9.7.0
 
 ###############################################################################
 # Get prebuilt containers from Vaultwarden

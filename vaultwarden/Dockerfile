@@ -1,4 +1,3 @@
-# https://github.com/hassio-addons/app-debian-base/pkgs/container/debian-base
 ARG BUILD_FROM=ghcr.io/hassio-addons/debian-base:9.7.0
 
 ###############################################################################
@@ -25,14 +24,11 @@ COPY --from=vaultwarden /healthcheck.sh /opt/healthcheck.sh
 # add Nginx
 # hadolint ignore=DL3009
 
-# https://packages.debian.org/trixie/libmariadb3
-# https://packages.debian.org/trixie/libpq5
-# https://packages.debian.org/trixie/nginx
 RUN \
     apt-get update \
     \
     && apt-get install -y --no-install-recommends \
-        libmariadb3=1:11.8.9+ds-0+deb13u1 \
+        libmariadb3=1:11.8.10+ds-0+deb13u1 \
         libpq5=17.12-0+deb13u1 \
         nginx=1.26.3-3+deb13u12 \
     && apt-get clean \

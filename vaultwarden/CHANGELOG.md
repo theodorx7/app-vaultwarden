@@ -2,7 +2,7 @@
 
 - Replaced the URL-based availability check with a health-check script that now works correctly when Vaultwarden is hosted under a subpath (for example, https://example.com/vault)
 - Applied upstream NGINX configuration updates that improve web interface performance and apply renewed SSL certificates without restarting the app
-- Base image ghcr.io/hassio-addons/debian-base updated to 9.7.0
+- Base image ghcr.io/hassio-addons/debian-base updated to 9.7.1
 - Updated the libmariadb3 package to 1:11.8.10+ds-0+deb13u1
 
 ## 1.38.0.1

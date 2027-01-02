@@ -15,7 +15,6 @@ backup_exclude:
   - "tmp"
 ports:
   7277/tcp: 7277
-watchdog: "[PROTO:ssl]://[HOST]:[PORT:7277]/alive"
 map:
   - ssl
 options:

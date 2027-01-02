@@ -20,6 +20,7 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 # Get the Vaultwarden from official images
 COPY --from=vaultwarden /vaultwarden /opt/vaultwarden
 COPY --from=vaultwarden /web-vault /opt/web-vault
+COPY --from=vaultwarden /healthcheck.sh /opt/healthcheck.sh
 
 # add Nginx
 # hadolint ignore=DL3009
@@ -43,6 +44,9 @@ RUN \
 
 # Copy root filesystem
 COPY rootfs /
+
+# Health check, this one also works if the domain in Vaultwarden has a path
+HEALTHCHECK CMD ["/opt/healthcheck.sh"]
 
 # Labels
 LABEL \

@@ -3,6 +3,7 @@
   "extends": ["helpers:pinGitHubActionDigests"],
   "platformAutomerge": false,
   "ignoreTests": true,
+  "automerge": true,
   "rebaseWhen": "behind-base-branch",
   "dependencyDashboard": {
     "enabled": false
@@ -14,23 +15,15 @@
     {
       "matchDatasources": ["deb"],
       "registryUrls": [
-        "https://deb.debian.org/debian?suite=trixie&components=main&binaryArch=amd64"
-      ],
-      "automerge": true
-    },
-    {
-      "matchDatasources": ["docker"],
-      "matchDepNames": ["ghcr.io/hassio-addons/debian-base"],
-      "automerge": true
-    },
-    {
-      "matchManagers": ["github-actions"],
-      "automerge": true
+        "https://deb.debian.org/debian?suite=trixie&components=main&binaryArch=amd64",
+        "https://deb.debian.org/debian?suite=trixie-updates&components=main&binaryArch=amd64",
+        "https://deb.debian.org/debian-security?suite=trixie-security&components=main&binaryArch=amd64"
+      ]
     },
     {
       "matchDatasources": ["docker"],
       "matchDepNames": ["vaultwarden/server"],
-      "automerge": true
+      "enabled": false
     }
   ]
 }
